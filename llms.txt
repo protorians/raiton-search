@@ -1,0 +1,61 @@
+# @raiton/search
+
+Product search for the Raiton framework: full-text, hybrid and vector search,
+facets, synonyms, ranking profiles and zero-downtime reindexing.
+
+## Quick reference
+
+- Package: `@raiton/search` (`0.1.0-beta.1`)
+- Plugin: `SearchPlugin` (`source/plugin.ts`), mounted through the Artifact
+  Bridge (`source/artifacts.ts`, `package.json#raiton.artifacts`).
+- Kernel: `createSearchKernel(config, {adapter, now, validateSecrets, hooks, embeddingProvider})`
+  and `SearchRuntime.configure/use/require/reset()`.
+- Default adapter: `MemorySearchAdapter` (`name: "memory"`).
+- Secrets: `SEARCH_SIGNING_KEY`, `SEARCH_ENCRYPTION_KEY` — optional unless
+  `secrets.requireSigningKey` / `secrets.requireEncryptionKey` is enabled.
+- Capabilities: `foundation` (001), `full-text` (002), `hybrid` (003),
+  `vector` (004), `facets` (005), `synonyms` (006), `reindex` (007).
+  `foundation` is always included; missing dependencies fail closed.
+- Errors: stable `SEARCH_*` codes, French default message, HTTP status,
+  `docs/errors.md`.
+- Surfaces: REST `/search/*`, GraphQL `SearchQuery`, MCP server `search`
+  (`search.query`, `search.index`, `search.reindex`, `search.status`), CLI
+  `raiton search init|index|query|reindex|doctor|capabilities|generate`,
+  Studio resources `SEARCH_STUDIO_RESOURCES`.
+
+## Minimal usage
+
+```ts
+import {createSearchKernel, MemorySearchAdapter} from "@raiton/search"
+
+const kernel = createSearchKernel({
+  capabilities: ["foundation", "full-text", "facets", "synonyms", "reindex"],
+}, {adapter: new MemorySearchAdapter(), validateSecrets: false})
+
+await kernel.indexes.create({
+  name: "products",
+  fields: [
+    {name: "title", type: "text", searchable: true, weight: 2},
+    {name: "category", type: "keyword", filterable: true, facetable: true},
+  ],
+})
+await kernel.documents.index("products", {documentId: "p1", fields: {title: "Wireless Headphones", category: "audio"}})
+const result = await kernel.search.query({index: "products", q: "wireless", facets: ["category"]})
+```
+
+## Reindex zero-downtime
+
+```ts
+const job = await kernel.reindex.start({index: "products", mode: "full"})
+await kernel.reindex.process(job.id, {maxBatches: 1}) // paused with cursor
+await kernel.reindex.process(job.id) // completed
+await kernel.reindex.switch(job.id) // atomic active version switch
+```
+
+## Testing
+
+- `bun run typecheck`
+- `bun test tests`
+- Deterministic mode: inject `now`, use `MemorySearchAdapter` and deterministic
+  hash embeddings or a fake `embeddingProvider`. No network, no secrets.
+- See `README.md` (English) and `README.fr.md` (French), plus `docs/errors.md`.

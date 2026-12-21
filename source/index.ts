@@ -1,7 +1,37 @@
 /**
  * Public barrel for `@raiton/search`.
- *
- * The package is at its initialization stage. Capabilities are added
- * incrementally from the foundation specification and re-exported here.
  */
 export const PACKAGE_NAME = "@raiton/search"
+export const PACKAGE_VERSION = "0.1.0-beta.1"
+
+export * from "./types.ts"
+export * from "./errors.ts"
+export * from "./config.ts"
+export * from "./events.ts"
+export * from "./kernel.ts"
+export * from "./plugin.ts"
+export * from "./decorators.ts"
+export * from "./adapters/memory.ts"
+export * from "./services/analyzer.ts"
+export * from "./services/access.ts"
+export * from "./services/audit.ts"
+export * from "./services/hooks.ts"
+export * from "./services/metrics.ts"
+export * from "./services/indexes.ts"
+export * from "./services/documents.ts"
+export * from "./services/search.ts"
+export * from "./services/synonyms.ts"
+export * from "./services/rankings.ts"
+export * from "./services/reindex.ts"
+export * from "./cqrs/contracts.ts"
+export * from "./cqrs/handlers.ts"
+export * from "./http/contracts.ts"
+export * from "./controllers/search.controller.ts"
+export * from "./jobs.ts"
+export * from "./mcp/server.ts"
+export * from "./agents/tools.ts"
+export * from "./studio/resources.ts"
+export * from "./graphql/resolvers.ts"
+export * from "./persistence/model.ts"
+export * from "./persistence/generator.ts"
+export * from "./cli/service.ts"
