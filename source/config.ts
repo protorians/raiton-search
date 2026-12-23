@@ -16,7 +16,7 @@ import {
 import {SEARCH_ERRORS, SearchError} from "./errors.ts"
 
 export const CONTRACT_VERSION = "1.0.0"
-export const RAITON_SUPPORTED_RANGE = ">=6.22.0-beta.48 <7.0.0"
+export const RAITON_SUPPORTED_RANGE = ">=6.23.2-beta.51 <7.0.0"
 export const CONFIG_VERSION = 1
 export const CONFIG_FILE = "raiton-search.config.json"
 export const MANIFEST_FILE = "raiton-search.persistence.json"

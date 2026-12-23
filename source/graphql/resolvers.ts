@@ -3,6 +3,7 @@ import {Arg, GqlContext, GqlCurrentUser, Mutation, Query, Resolver} from "raiton
 import {Authenticate} from "raiton/auth"
 import {t} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
+import {Hookable} from "raiton/framework"
 import {SEARCH_ERRORS, SearchError} from "../errors.ts"
 import {SearchRuntime} from "../kernel.ts"
 import {requestContext} from "../controllers/search.controller.ts"
@@ -22,6 +23,7 @@ function principalId(principal: AuthPrincipal | null): string {
 }
 
 /** Optional GraphQL surface; every field delegates to the same kernel services. */
+@Hookable()
 @Resolver("SearchQuery")
 @Authenticate("jwt")
 export class SearchGraphQLResolver {

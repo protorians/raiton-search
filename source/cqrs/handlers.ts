@@ -1,5 +1,6 @@
 import "reflect-metadata"
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {SearchRuntime} from "../kernel.ts"
 import type {
   DocumentInput,
@@ -28,6 +29,7 @@ function ctxOf(payload: Record<string, any>): SearchOperationContext {
   }
 }
 
+@Hookable()
 @CommandHandler(C.IndexCreateCommand)
 export class IndexCreateHandler {
   async handle(message: any) {
@@ -40,6 +42,7 @@ export class IndexCreateHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.IndexUpdateCommand)
 export class IndexUpdateHandler {
   async handle(message: any) {
@@ -51,6 +54,7 @@ export class IndexUpdateHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.IndexDeleteCommand)
 export class IndexDeleteHandler {
   async handle(message: any) {
@@ -58,6 +62,7 @@ export class IndexDeleteHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.IndexListQuery)
 export class IndexListHandler {
   async handle(message: any) {
@@ -67,6 +72,7 @@ export class IndexListHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.IndexGetQuery)
 export class IndexGetHandler {
   async handle(message: any) {
@@ -74,6 +80,7 @@ export class IndexGetHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DocumentIndexCommand)
 export class DocumentIndexHandler {
   async handle(message: any) {
@@ -89,6 +96,7 @@ export class DocumentIndexHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DocumentBatchCommand)
 export class DocumentBatchHandler {
   async handle(message: any) {
@@ -100,6 +108,7 @@ export class DocumentBatchHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DocumentDeleteCommand)
 export class DocumentDeleteHandler {
   async handle(message: any) {
@@ -107,6 +116,7 @@ export class DocumentDeleteHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.DocumentGetQuery)
 export class DocumentGetHandler {
   async handle(message: any) {
@@ -114,6 +124,7 @@ export class DocumentGetHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.SearchQuery)
 export class SearchQueryHandler {
   async handle(message: any) {
@@ -138,6 +149,7 @@ export class SearchQueryHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.SearchFacetsQuery)
 export class SearchFacetsHandler {
   async handle(message: any) {
@@ -157,6 +169,7 @@ export class SearchFacetsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SynonymsCreateCommand)
 export class SynonymsCreateHandler {
   async handle(message: any) {
@@ -174,6 +187,7 @@ export class SynonymsCreateHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SynonymsUpdateCommand)
 export class SynonymsUpdateHandler {
   async handle(message: any) {
@@ -188,6 +202,7 @@ export class SynonymsUpdateHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SynonymsDeleteCommand)
 export class SynonymsDeleteHandler {
   async handle(message: any) {
@@ -195,6 +210,7 @@ export class SynonymsDeleteHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.SynonymsListQuery)
 export class SynonymsListHandler {
   async handle(message: any) {
@@ -206,6 +222,7 @@ export class SynonymsListHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RankingCreateCommand)
 export class RankingCreateHandler {
   async handle(message: any) {
@@ -224,6 +241,7 @@ export class RankingCreateHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RankingUpdateCommand)
 export class RankingUpdateHandler {
   async handle(message: any) {
@@ -241,6 +259,7 @@ export class RankingUpdateHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RankingDeleteCommand)
 export class RankingDeleteHandler {
   async handle(message: any) {
@@ -248,6 +267,7 @@ export class RankingDeleteHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.RankingListQuery)
 export class RankingListHandler {
   async handle(message: any) {
@@ -255,6 +275,7 @@ export class RankingListHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReindexStartCommand)
 export class ReindexStartHandler {
   async handle(message: any) {
@@ -272,6 +293,7 @@ export class ReindexStartHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReindexProcessCommand)
 export class ReindexProcessHandler {
   async handle(message: any) {
@@ -283,6 +305,7 @@ export class ReindexProcessHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReindexSwitchCommand)
 export class ReindexSwitchHandler {
   async handle(message: any) {
@@ -290,6 +313,7 @@ export class ReindexSwitchHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ReindexStatusQuery)
 export class ReindexStatusHandler {
   async handle(message: any) {
@@ -297,6 +321,7 @@ export class ReindexStatusHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ReindexListQuery)
 export class ReindexListHandler {
   async handle(message: any) {
@@ -304,6 +329,7 @@ export class ReindexListHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.HealthQuery)
 export class SearchHealthHandler {
   async handle(_message: any) {

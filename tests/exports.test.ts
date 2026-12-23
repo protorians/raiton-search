@@ -11,7 +11,7 @@ const packageRoot = path.join(import.meta.dir, "..")
 describe("@raiton/search public surface", () => {
   it("exposes the package barrel, services and contracts", () => {
     expect(pkg.PACKAGE_NAME).toBe("@raiton/search")
-    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.1")
+    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.2")
     expect(typeof pkg.createSearchKernel).toBe("function")
     expect(pkg.SearchKernel).toBeDefined()
     expect(pkg.SearchRuntime).toBeDefined()
@@ -38,7 +38,7 @@ describe("@raiton/search public surface", () => {
   it("declares its manifest name, entry point, bridge, CLI, exports and files", async () => {
     const manifest = await Bun.file(new URL("../package.json", import.meta.url)).json()
     expect(manifest.name).toBe("@raiton/search")
-    expect(manifest.version).toBe("0.1.0-beta.1")
+    expect(manifest.version).toBe("0.1.0-beta.2")
     expect(manifest.main).toBe("./source/index.ts")
     expect(manifest.types).toBe("./source/index.ts")
     expect(manifest.bin["raiton-search"]).toBe("source/bin/index.ts")

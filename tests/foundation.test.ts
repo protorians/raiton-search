@@ -144,7 +144,7 @@ describe("search foundation", () => {
     expect(health.status).toBe("healthy")
     expect(health.mode).toBe("single")
     expect(health.adapter).toBe("memory")
-    expect(health.adapterVersion).toBe("0.1.0-beta.1")
+    expect(health.adapterVersion).toBe("0.1.0-beta.2")
     expect(health.capabilities).toEqual([...IMPLEMENTED_CAPABILITIES])
     expect(health.contractVersion).toBe("1.0.0")
     expect(health.pendingMigrations).toEqual([])

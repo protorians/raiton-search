@@ -1,6 +1,6 @@
 {
   "name": "@raiton/search",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Product search for the Raiton framework: full-text, hybrid and vector search, facets, synonyms and reindexing.",
   "repository": {
     "type": "git",
@@ -65,7 +65,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
-    "raiton": "^6.22.0-beta.48",
+    "raiton": "^6.23.2-beta.51",
     "typescript": "^7.0.2"
   },
   "engines": {
@@ -80,7 +80,7 @@
     "@raiton/knowledge": "^0.1.0",
     "@raiton/studio": "^0.1.0",
     "@raiton/vault": "^0.0.1",
-    "raiton": "^6.22.0-beta.48"
+    "raiton": "^6.23.2-beta.51"
   },
   "peerDependenciesMeta": {
     "@raiton/agents": {

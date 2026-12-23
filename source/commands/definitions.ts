@@ -65,7 +65,7 @@ export abstract class SearchDomainCommand extends RaitonCommand {
 export class SearchCommand extends SearchDomainCommand {
   readonly name = "search"
   readonly description = "Recherche produit (@raiton/search)"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const search = this.searchParent

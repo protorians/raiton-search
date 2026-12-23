@@ -7,7 +7,7 @@
 import type {CapabilityId} from "../types.ts"
 
 export const MODEL_VERSION = 1
-export const GENERATOR_VERSION = "0.1.0-beta.1"
+export const GENERATOR_VERSION = "0.1.0-beta.2"
 
 export type ColumnType = "uuid" | "text" | "integer" | "real" | "json" | "timestamp" | "boolean"
 

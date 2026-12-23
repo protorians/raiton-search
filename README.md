@@ -5,7 +5,7 @@
 > Full-text, hybrid and vector search, facets, synonyms and zero-downtime reindexing.
 
 **Family**: Application Services & DX  
-**Target framework**: Raiton `6.22.0-beta.48`
+**Target framework**: Raiton `6.23.2-beta.51`
 
 ## Role
 

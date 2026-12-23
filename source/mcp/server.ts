@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {SearchRuntime} from "../kernel.ts"
 import type {DocumentInput, QueryRequest, SearchOperationContext, SearchMode} from "../types.ts"
 
@@ -21,9 +21,10 @@ function ctxOf(actorId?: string, tenantId?: string, correlationId?: string, orga
  * kernel services as REST, GraphQL and CLI: authorization and tenant resolution
  * are never reimplemented here.
  */
+@Hookable()
 @McpServer({
   name: "search",
-  version: "0.1.0-beta.1",
+  version: "0.1.0-beta.2",
   path: "/__raiton/mcp/search",
   description: "Recherche produit : plein texte, hybride, vecteurs, facettes, synonymes et réindexation.",
   exposeDestructive: false,

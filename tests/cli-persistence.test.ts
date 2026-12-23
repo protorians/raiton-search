@@ -127,7 +127,7 @@ describe("search CLI", () => {
     const doctor = await cli.doctor({json: true})
     expect(doctor.code).toBe(0)
     expect((doctor.data as any).status).toBe("healthy")
-    expect((doctor.data as any).adapterVersion).toBe("0.1.0-beta.1")
+    expect((doctor.data as any).adapterVersion).toBe("0.1.0-beta.2")
 
     const capabilities = await cli.capabilities({})
     expect(capabilities.code).toBe(0)

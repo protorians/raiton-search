@@ -1,5 +1,5 @@
 import {Authenticate, CurrentUser, Public, Scopes} from "raiton/auth"
-import {Body, Controllable, Delete, Get, HealthCheck, Param, Post, Put, Req} from "raiton/framework"
+import {Body, Controllable, Delete, Get, HealthCheck, Hookable, Param, Post, Put, Req} from "raiton/framework"
 import {Input, Output} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
 import {SearchRuntime} from "../kernel.ts"
@@ -94,6 +94,7 @@ function principalOrFail(principal: AuthPrincipal | null): AuthPrincipal {
   return principal!
 }
 
+@Hookable()
 @Controllable("/search")
 export class SearchController {
   @Get("/health")

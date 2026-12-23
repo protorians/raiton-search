@@ -5,7 +5,7 @@ facets, synonyms, ranking profiles and zero-downtime reindexing.
 
 ## Quick reference
 
-- Package: `@raiton/search` (`0.1.0-beta.1`)
+- Package: `@raiton/search` (`0.1.0-beta.2`)
 - Plugin: `SearchPlugin` (`source/plugin.ts`), mounted through the Artifact
   Bridge (`source/artifacts.ts`, `package.json#raiton.artifacts`).
 - Kernel: `createSearchKernel(config, {adapter, now, validateSecrets, hooks, embeddingProvider})`

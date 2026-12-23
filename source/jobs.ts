@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {Every, Scheduler} from "raiton/framework"
+import {Every, Hookable, Scheduler} from "raiton/framework"
 import {Process, Processor, QUEUE_PROCESSOR_METADATA} from "raiton/queues"
 import type {ProcessorMetadataInterface} from "raiton/types"
 import {SearchRuntime} from "./kernel.ts"
@@ -107,6 +107,7 @@ export function planSearchJobs(config: SearchConfig): SearchJobPlan {
   }
 }
 
+@Hookable()
 @Scheduler({name: "raiton-search-maintenance"})
 export class SearchMaintenanceScheduler {
   @Every("1m", {name: "search:reindex-recover"})
@@ -124,6 +125,7 @@ export class SearchMaintenanceScheduler {
   }
 }
 
+@Hookable()
 @Processor("search-reindex", {concurrency: 2, timeoutMs: 120_000})
 export class SearchReindexProcessor {
   @ProcessCompat("reindex-process")
@@ -144,6 +146,7 @@ export class SearchReindexProcessor {
   }
 }
 
+@Hookable()
 @Processor("search-maintenance", {concurrency: 2, timeoutMs: 60_000})
 export class SearchMaintenanceProcessor {
   @ProcessCompat("maintenance")
